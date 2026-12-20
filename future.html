@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future Me: Dwight, December 2028</title>
+<style>
+  :root{ --navy:#0E2340; --navy2:#173258; --gold:#E9A833; --gold2:#FFD27A; --red:#E8332A; --cream:#F7F0E3; --muted:#6b7385; }
+  *{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  body{ margin:0; background:var(--cream); color:#1b2433; font:17px/1.55 "Avenir Next",-apple-system,Helvetica,Arial,sans-serif; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 22px; }
+  .marker{ font-family:"Marker Felt","Chalkboard SE",sans-serif; }
+  .hand{ font-family:"Bradley Hand","Noteworthy",cursive; font-weight:bold; }
+  .kicker{ font-size:12px; letter-spacing:.22em; text-transform:uppercase; font-weight:800; color:var(--red); }
+
+  /* TOP BAR */
+  .bar{ position:sticky; top:0; z-index:20; background:rgba(14,35,64,.96); backdrop-filter:blur(6px); border-bottom:2px solid var(--gold); }
+  .bar .wrap{ display:flex; align-items:center; justify-content:space-between; gap:12px; height:58px; }
+  .bar a{ color:var(--cream); text-decoration:none; font-weight:700; font-size:15px; display:flex; align-items:center; gap:8px; }
+  .bar a:hover{ color:var(--gold2); }
+  .bar .ttl{ font-family:"Futura",sans-serif; font-weight:800; color:var(--gold); letter-spacing:.12em; text-transform:uppercase; font-size:15px; }
+  .streak{ background:var(--gold); color:var(--navy); border-radius:999px; padding:6px 12px; font-weight:800; font-size:13px; white-space:nowrap; }
+
+  /* HERO */
+  .hero{ color:var(--cream); padding:40px 0 70px; position:relative; overflow:hidden;
+    background:radial-gradient(900px 500px at 75% -10%, rgba(233,168,51,.35), transparent 60%), linear-gradient(180deg,var(--navy),#0b1c34); }
+  .hero::before{ content:""; position:absolute; inset:0; opacity:.08; background-image:radial-gradient(#F7F0E3 1px, transparent 1.3px); background-size:12px 12px; }
+  .hero-grid{ position:relative; display:grid; grid-template-columns:300px 1fr; gap:44px; align-items:center; }
+  .face{ position:relative; }
+  .face video{ width:100%; aspect-ratio:720/1140; object-fit:cover; display:block; border-radius:22px; border:4px solid var(--gold); background:#000;
+               box-shadow:0 0 0 6px rgba(233,168,51,.18), 0 24px 60px rgba(0,0,0,.5); }
+  .face .bub{ position:absolute; right:-26px; top:26px; background:#fff; color:#111; border:3px solid #111; border-radius:20px; box-shadow:4px 4px 0 #111;
+              padding:8px 14px; font-family:"Marker Felt",sans-serif; font-size:22px; line-height:1.05; transform:rotate(4deg); animation:bob 3.4s ease-in-out infinite; }
+  .tag{ color:var(--gold); font-size:12px; letter-spacing:.22em; text-transform:uppercase; font-weight:700; }
+  h1{ font-family:"Futura",sans-serif; font-weight:800; font-size:58px; line-height:1; margin:10px 0 14px; text-shadow:3px 3px 0 rgba(0,0,0,.3); }
+  h1 span{ color:var(--gold); }
+  .lede{ font-size:19px; color:#d9dfeb; max-width:560px; margin:0; }
+  .pills{ display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .pill{ background:rgba(255,255,255,.07); border:1px solid rgba(233,168,51,.45); border-radius:999px; padding:8px 14px; font-size:14px; color:#d9dfeb; }
+  .pill b{ color:var(--gold2); font-size:20px; margin-right:4px; }
+
+  /* CHOOSE */
+  .choose{ position:relative; z-index:3; margin-top:-44px; }
+  .choose h2{ text-align:center; font-family:"Marker Felt",sans-serif; font-weight:normal; font-size:34px; color:var(--navy); margin:0 0 16px;
+              background:var(--cream); display:table; margin-left:auto; margin-right:auto; padding:6px 22px; border-radius:999px; border:3px solid var(--navy); box-shadow:4px 4px 0 var(--navy); }
+  .opts{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .opt{ cursor:pointer; text-align:left; border:4px solid var(--navy); border-radius:20px; padding:20px 20px 18px; background:#fff; color:var(--navy); font:inherit;
+        box-shadow:6px 6px 0 var(--navy); transition:transform .12s, box-shadow .12s; display:flex; flex-direction:column; gap:6px; }
+  .opt:hover{ transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--navy); }
+  .opt:active{ transform:translate(3px,3px); box-shadow:2px 2px 0 var(--navy); }
+  .opt .ic{ font-size:34px; line-height:1; }
+  .opt b{ font-family:"Futura",sans-serif; font-size:23px; letter-spacing:.02em; }
+  .opt span{ color:var(--muted); font-size:15px; }
+  .opt.gold{ background:#FFD06A; } .opt.red{ background:var(--red); color:#fff; } .opt.red span{ color:#ffe0dd; }
+  .opt.on{ outline:4px solid var(--gold); outline-offset:3px; }
+
+  /* PANELS */
+  .panel{ display:none; margin-top:22px; background:var(--navy); color:var(--cream); border-radius:22px; padding:26px; box-shadow:0 14px 40px rgba(14,35,64,.25); }
+  .panel.show{ display:block; animation:pop .35s ease-out; }
+  .watch{ display:grid; grid-template-columns:330px 1fr; gap:28px; align-items:center; }
+  .watch video{ width:100%; border-radius:16px; border:3px solid var(--gold); background:#000; display:block; }
+  .panel h3{ font-family:"Futura",sans-serif; font-size:26px; margin:4px 0 8px; }
+  .panel p{ margin:0 0 10px; color:#c9d2e3; }
+  .listen{ display:grid; grid-template-columns:auto 1fr; gap:20px; align-items:center; }
+  .play{ width:78px; height:78px; border-radius:50%; border:0; background:var(--red); color:#fff; font-size:28px; cursor:pointer; box-shadow:0 8px 22px rgba(232,51,42,.45); }
+  .prog{ height:8px; background:rgba(255,255,255,.15); border-radius:8px; overflow:hidden; cursor:pointer; margin-top:6px; }
+  .prog i{ display:block; height:100%; width:0; background:linear-gradient(90deg,var(--gold),var(--red)); }
+  .time{ font-size:13px; color:#aeb9cf; margin-top:6px; font-variant-numeric:tabular-nums; }
+
+  /* MESSAGE */
+  .chat{ display:grid; grid-template-columns:86px 1fr; gap:18px; align-items:start; }
+  .avatar{ width:86px; height:86px; border-radius:50%; overflow:hidden; border:4px solid var(--gold); background:#000; }
+  .avatar img{ width:100%; height:100%; object-fit:cover; object-position:50% 18%; }
+  .who{ color:var(--gold2); font-weight:800; font-size:14px; letter-spacing:.06em; margin-bottom:6px; }
+  .msg{ position:relative; background:#fff; color:#14213a; border-radius:6px 22px 22px 22px; padding:18px 22px; min-height:84px;
+        font-family:"Bradley Hand","Noteworthy",cursive; font-weight:bold; font-size:27px; line-height:1.3; box-shadow:5px 5px 0 rgba(0,0,0,.35); }
+  .area{ display:inline-block; margin-bottom:6px; font-family:"Futura",sans-serif; font-weight:800; font-size:12px; letter-spacing:.14em; text-transform:uppercase;
+         background:var(--gold); color:var(--navy); padding:3px 9px; border-radius:999px; }
+  .dots span{ display:inline-block; width:10px; height:10px; margin-right:5px; border-radius:50%; background:#9aa5ba; animation:dot 1s infinite; }
+  .dots span:nth-child(2){ animation-delay:.15s; } .dots span:nth-child(3){ animation-delay:.3s; }
+  .actions{ display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+  .btn{ border:0; border-radius:999px; padding:11px 18px; font:800 15px/1 "Avenir Next",Arial,sans-serif; cursor:pointer; background:var(--gold); color:var(--navy); }
+  .btn.ghost{ background:transparent; color:var(--cream); border:2px solid rgba(247,240,227,.45); }
+  .btn.red{ background:var(--red); color:#fff; }
+  .thanks{ margin-top:12px; color:var(--gold2); font-family:"Marker Felt",sans-serif; font-size:22px; min-height:28px; }
+
+  section{ padding:54px 0 6px; }
+  h2.sec{ font-family:"Futura",sans-serif; font-size:34px; margin:4px 0 6px; color:var(--navy); }
+  .sub{ color:var(--muted); margin:0 0 20px; }
+
+  /* DAILY QUESTION */
+  .question{ background:var(--navy); color:var(--cream); border-radius:22px; padding:28px; display:grid; gap:12px; }
+  .question .q{ font-family:"Marker Felt",sans-serif; font-size:32px; color:var(--gold2); margin:0; line-height:1.15; }
+  .question textarea{ width:100%; min-height:80px; border-radius:14px; border:1px solid rgba(233,168,51,.5); background:rgba(255,255,255,.06); color:#fff; font:inherit; padding:14px; resize:vertical; }
+  .question .row{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+  .question small{ color:#aeb9cf; }
+  .history{ font-size:14px; color:#c9d2e3; max-height:130px; overflow:auto; }
+  .history div{ padding:5px 0; border-top:1px solid rgba(255,255,255,.08); }
+
+  .breath{ font-family:"Bradley Hand","Noteworthy",cursive; font-weight:bold; font-size:30px; line-height:1.35; color:var(--navy); max-width:900px; margin:0; }
+
+  .gallery{ display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .shot{ position:relative; border-radius:18px; overflow:hidden; aspect-ratio:16/10; border:4px solid var(--navy); box-shadow:6px 6px 0 rgba(14,35,64,.25); background:var(--navy); }
+  .shot img{ width:100%; height:100%; object-fit:cover; display:block; transition:transform 6s ease; }
+  .shot:hover img{ transform:scale(1.07); }
+  .shot .cap{ position:absolute; left:12px; bottom:12px; background:#fff; color:#111; border:3px solid #111; border-radius:14px; box-shadow:3px 3px 0 #111;
+              padding:4px 12px; font-family:"Marker Felt",sans-serif; font-size:21px; transform:rotate(-2deg); }
+
+  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .stat{ background:#fff; border-radius:16px; padding:18px; border-top:5px solid var(--gold); }
+  .stat b{ display:block; font-family:"Futura",sans-serif; font-size:36px; color:var(--navy); line-height:1.1; }
+  .stat span{ color:var(--muted); font-size:14px; }
+  .stat.red{ border-top-color:var(--red); }
+  ul.clean{ list-style:none; padding:0; margin:16px 0 0; display:grid; grid-template-columns:repeat(2,1fr); gap:10px 26px; }
+  ul.clean li{ padding-left:22px; position:relative; }
+  ul.clean li::before{ content:""; position:absolute; left:0; top:.6em; width:10px; height:10px; border-radius:2px; transform:rotate(45deg); background:var(--gold); }
+
+  .gap{ display:grid; gap:12px; }
+  .gap label{ display:grid; grid-template-columns:32px 1fr; gap:14px; align-items:start; background:#fff; border-radius:14px; padding:16px 18px; cursor:pointer; border-left:6px solid var(--red); transition:opacity .2s; }
+  .gap input{ width:24px; height:24px; margin-top:2px; accent-color:var(--navy); }
+  .gap b{ color:var(--navy); }
+  .gap .now{ color:var(--muted); font-size:14px; display:block; margin:2px 0; }
+  .gap .move{ font-size:15px; }
+  .gap label.done{ border-left-color:#2e9e5b; opacity:.72; }
+  .gapmeta{ display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; color:var(--muted); font-size:14px; }
+
+  .never{ counter-reset:n; display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
+  .never div{ counter-increment:n; background:#fff; border-radius:12px; padding:12px 16px 12px 56px; position:relative; }
+  .never div::before{ content:counter(n); position:absolute; left:14px; top:50%; transform:translateY(-50%); width:30px; height:30px; border-radius:50%;
+                      background:var(--navy); color:var(--gold2); display:grid; place-items:center; font-weight:800; font-size:14px; }
+
+  footer{ margin-top:60px; background:var(--navy); color:var(--cream); text-align:center; padding:40px 22px; }
+  footer .creed{ font-family:"Marker Felt",sans-serif; font-size:28px; color:var(--gold2); }
+  footer p{ margin:6px 0 16px; color:#aeb9cf; }
+  footer a.btn{ text-decoration:none; display:inline-block; }
+
+  @keyframes bob{ 0%,100%{ transform:rotate(4deg) translateY(0); } 50%{ transform:rotate(2deg) translateY(-6px); } }
+  @keyframes pop{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:none; } }
+  @keyframes dot{ 0%,100%{ opacity:.3; transform:translateY(0); } 50%{ opacity:1; transform:translateY(-4px); } }
+
+  @media (max-width:820px){
+    h1{ font-size:42px; }
+    .hero-grid{ grid-template-columns:1fr; gap:26px; text-align:center; }
+    .face{ max-width:250px; margin:0 auto; }
+    .face .bub{ right:-14px; font-size:19px; }
+    .lede{ margin:0 auto; } .pills{ justify-content:center; }
+    .opts{ grid-template-columns:1fr; }
+    .watch,.listen{ grid-template-columns:1fr; text-align:center; } .play{ margin:0 auto; }
+    .chat{ grid-template-columns:1fr; } .avatar{ margin:0 auto; }
+    .msg{ font-size:23px; }
+    .gallery,.never,ul.clean{ grid-template-columns:1fr; } .stats{ grid-template-columns:repeat(2,1fr); }
+    .bar .ttl{ display:none; }
+  }
+  @media (prefers-reduced-motion:reduce){ *{ animation:none !important; transition:none !important; } html{ scroll-behavior:auto; } }
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a href="index.html">&larr; My Vision Board</a>
+  <div class="ttl">Future Me</div>
+  <div class="streak" id="streak">Day 1 with him</div>
+</div></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="face">
+      <video id="heroVid" src="future/future_dwight_30s.mp4" poster="future/future_dwight_30s_poster.jpg" muted loop playsinline autoplay preload="metadata"></video>
+      <div class="bub">Hey. It's me.</div>
+    </div>
+    <div>
+      <div class="tag">Dwight, December 2028 · My vision, written as if it's already true</div>
+      <h1>He's here.<br><span>He wants to talk to you.</span></h1>
+      <p class="lede">CEO level. Six SMDs. Three offices. Kander is free. Our little one is walking around the kitchen. He made it, and he came back to tell you how.</p>
+      <div class="pills">
+        <div class="pill"><b id="days">0</b>days until you are him</div>
+        <div class="pill"><b id="met">0</b>days you've met him</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap choose">
+  <h2>How should he talk to you today?</h2>
+  <div class="opts">
+    <button class="opt gold" data-p="watch"><span class="ic">&#127916;</span><b>Watch him</b><span>26 seconds. His face, his voice, looking right at you.</span></button>
+    <button class="opt" data-p="listen"><span class="ic">&#127911;</span><b>The full letter</b><span>2 minutes 45 seconds. For the walk, the drive, or the gym.</span></button>
+    <button class="opt red" data-p="message"><span class="ic">&#128172;</span><b>Today's message</b><span>A new note from him every day, on one of the Six F's.</span></button>
+  </div>
+
+  <div class="panel" id="p-watch">
+    <div class="watch">
+      <video id="vid" src="future/future_dwight_30s.mp4" poster="future/future_dwight_30s_poster.jpg" controls playsinline preload="metadata"></video>
+      <div>
+        <div class="tag">Watch him</div>
+        <h3>Look him in the eye.</h3>
+        <p>Watch it first thing, before the phone, before the calls.</p>
+        <p>When he says "make the calls," say it back out loud: <b style="color:var(--gold2)">"Before noon. Five names."</b></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="p-listen">
+    <div class="listen">
+      <button class="play" id="play" aria-label="Play the letter">&#9654;</button>
+      <div>
+        <div class="tag">The full letter</div>
+        <h3>A letter from December 2028</h3>
+        <p>Put your shoes on. Walk out the door. Press play.</p>
+        <div class="prog" id="prog"><i id="fill"></i></div>
+        <div class="time" id="time">0:00 / 2:45</div>
+      </div>
+    </div>
+    <audio id="aud" src="future/letter_from_future_dwight.mp3" preload="metadata"></audio>
+  </div>
+
+  <div class="panel" id="p-message">
+    <div class="chat">
+      <div class="avatar"><img src="future/future_dwight_30s_poster.jpg" alt="Future Dwight"></div>
+      <div>
+        <div class="who">FUTURE DWIGHT · <span id="msgDate"></span></div>
+        <div class="msg" id="msg"><span class="dots"><span></span><span></span><span></span></span></div>
+        <div class="actions">
+          <button class="btn red" id="thatsRight">That's right.</button>
+          <button class="btn" id="speak">&#128264; Read it to me</button>
+          <button class="btn ghost" id="another">Another one</button>
+        </div>
+        <div class="thanks" id="thanks"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section>
+    <div class="question">
+      <div class="kicker" style="color:var(--gold)">Every morning</div>
+      <p class="q">What would December 2028 Dwight do with today?</p>
+      <textarea id="answer" placeholder="One line. Then go do that line first."></textarea>
+      <div class="row">
+        <small id="saved">Your answer saves on this device.</small>
+        <button class="btn" id="save">Lock it in</button>
+      </div>
+      <div class="history" id="history"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">Who he is, in one breath</div>
+    <p class="breath">He's calm because his calendar decides, not his mood. He knows his numbers before anyone asks. He builds leaders, and the leaders build everyone else. He's home for dinner. He doesn't rush. He doesn't chase. He doesn't explain himself twice.</p>
+  </section>
+
+  <section>
+    <div class="kicker">See him</div>
+    <h2 class="sec">A day in his life</h2>
+    <div class="gallery">
+      <div class="shot"><img src="future/workout.jpg" alt="Dwight and Kander lifting together"><div class="cap">7 a.m. We train.</div></div>
+      <div class="shot"><img src="future/office.jpg" alt="The Cary office, full"><div class="cap">9 a.m. The room is full.</div></div>
+      <div class="shot"><img src="future/home.jpg" alt="Kander and our kids in the kitchen"><div class="cap">Home for dinner.</div></div>
+      <div class="shot"><img src="future/stage.jpg" alt="Dwight and Kander on stage"><div class="cap">The arena stands.</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">His numbers, December 2028</div>
+    <h2 class="sec">This is the vision</h2>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>SMDs under us. CEO level</span></div>
+      <div class="stat"><b>3</b><span>offices. Two run without him</span></div>
+      <div class="stat red"><b>2</b><span>rings: $100K and $250K</span></div>
+      <div class="stat red"><b>4x</b><span>passive income over our bills</span></div>
+    </div>
+    <ul class="clean">
+      <li>Zero debt. Bills on autopilot.</li>
+      <li>10% tithe, every time. Giving on autopilot.</li>
+      <li>Done teaching since May 1, 2027.</li>
+      <li>Kander is free to do what lights her up.</li>
+      <li>We're parents. Our little one is walking.</li>
+      <li>We leave three times a year. No permission needed.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="kicker">The gap</div>
+    <h2 class="sec">5 things he does that you don't yet</h2>
+    <div class="gapmeta"><span>Close one a week. Check it when it's a habit.</span><b id="gapcount">0 of 5 closed</b></div>
+    <div class="gap" id="gap">
+      <label><input type="checkbox" data-k="g1"><div><b>Up on time. No snooze. Moving first.</b><span class="now">Now: some mornings start late.</span><span class="move">This week: alarm across the room, feet on the floor at the first ring.</span></div></label>
+      <label><input type="checkbox" data-k="g2"><div><b>9 to 12 belongs to calls. Nothing else gets in.</b><span class="now">Now: calls get pushed when school days drain you.</span><span class="move">This week: the Daily 5 and 50 before noon Mon, Wed, Fri. 10 dials minimum on Tue and Thu.</span></div></label>
+      <label><input type="checkbox" data-k="g3"><div><b>He knows his numbers every morning.</b><span class="now">Now: no clean data yet on what turns into what.</span><span class="move">This week: log every dial and name the same day. No catch-up nights.</span></div></label>
+      <label><input type="checkbox" data-k="g4"><div><b>He only does the human part.</b><span class="now">Now: you still do backend work yourself and build on weekdays.</span><span class="move">This week: before any task, ask "who owns this?" If it isn't a conversation, hand it off.</span></div></label>
+      <label><input type="checkbox" data-k="g5"><div><b>Every sit ends with the introductions ask.</b><span class="now">Now: not every sit ends with it.</span><span class="move">This week: read the cheat card before every appointment.</span></div></label>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">His lines</div>
+    <h2 class="sec">10 things he would never do</h2>
+    <div class="never">
+      <div>Hit snooze.</div>
+      <div>Open his phone before he's moved and prayed.</div>
+      <div>Let a teammate's bad day run his day.</div>
+      <div>Chase someone who went quiet.</div>
+      <div>Skip date night or Wednesday lunch for business.</div>
+      <div>Miss a tithe.</div>
+      <div>Say "I'll try." It's yes or no.</div>
+      <div>Do work someone on the team should own.</div>
+      <div>Build a new tool when a phone call would do it.</div>
+      <div>Leave a sit without asking for introductions.</div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="creed">It's already done. Walk toward it.</div>
+  <p>We compete to be #1. No exceptions.</p>
+  <a class="btn" href="index.html">&larr; Back to my vision board</a>
+</footer>
+
+<script>
+(function(){
+  var DAY = 86400000;
+  function ymd(d){ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  var now = new Date(), today = ymd(now);
+
+  // countdown to December 13, 2028
+  var mid = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  document.getElementById('days').textContent = Math.max(0, Math.round((new Date(2028,11,13) - mid)/DAY)).toLocaleString();
+
+  // days met + streak (a day counts once he has talked to you)
+  var MK = 'fm_met', met = JSON.parse(localStorage.getItem(MK) || '[]');
+  function drawStreak(){
+    var set = {}; met.forEach(function(d){ set[d] = 1; });
+    var n = 0, d = new Date(mid);
+    if (!set[ymd(d)]) d = new Date(d - DAY);           // today not done yet: count up to yesterday
+    while (set[ymd(d)]) { n++; d = new Date(d - DAY); }
+    document.getElementById('met').textContent = met.length;
+    document.getElementById('streak').textContent = (set[today] ? '\u2714 ' : '') + (n ? n + ' day' + (n>1?'s':'') + ' in a row' : 'Meet him today');
+  }
+  function markMet(){ if (met.indexOf(today) < 0) { met.push(today); localStorage.setItem(MK, JSON.stringify(met)); } drawStreak(); }
+  drawStreak();
+
+  // the three choices
+  var vid = document.getElementById('vid'), aud = document.getElementById('aud');
+  document.querySelectorAll('.opt').forEach(function(b){
+    b.onclick = function(){
+      var p = b.dataset.p;
+      document.querySelectorAll('.opt').forEach(function(x){ x.classList.toggle('on', x === b); });
+      document.querySelectorAll('.panel').forEach(function(x){ x.classList.toggle('show', x.id === 'p-' + p); });
+      if (p !== 'watch') vid.pause();
+      if (p !== 'listen') aud.pause();
+      if (p === 'watch') { vid.currentTime = 0; vid.play(); }
+      if (p === 'listen') { aud.play(); }
+      if (p === 'message') showMessage(dayIndex);
+      document.getElementById('p-' + p).scrollIntoView({ behavior:'smooth', block:'center' });
+    };
+  });
+  vid.addEventListener('ended', markMet);
+  vid.addEventListener('timeupdate', function(){ if (vid.currentTime > 20) markMet(); });
+
+  // audio letter
+  var play = document.getElementById('play'), fill = document.getElementById('fill'), time = document.getElementById('time'), prog = document.getElementById('prog');
+  function fmt(s){ s = Math.floor(s||0); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+  play.onclick = function(){ aud.paused ? aud.play() : aud.pause(); };
+  aud.onplay = function(){ play.innerHTML = '&#10074;&#10074;'; };
+  aud.onpause = function(){ play.innerHTML = '&#9654;'; };
+  aud.ontimeupdate = function(){ var dur = aud.duration || 165; fill.style.width = (aud.currentTime/dur*100) + '%'; time.textContent = fmt(aud.currentTime) + ' / ' + fmt(dur); if (aud.currentTime > 60) markMet(); };
+  prog.onclick = function(e){ var r = prog.getBoundingClientRect(); aud.currentTime = (e.clientX - r.left)/r.width * (aud.duration || 165); };
+
+  // today's message from him: one per day, rotating through the Six F's
+  var M = [
+    ['Faith', "Morning. It's me. Before you open that phone, walk outside and give God the first five minutes. I never once regretted it. The calls go better after."],
+    ['Family', "Kander noticed. Every time you put the phone down and really looked at her, she noticed. Do it again tonight. That's how we got here."],
+    ['Fitness', "Your energy is the business. I train four days a week, not to look good, but so I still have something left for our kids at seven at night. Go lift."],
+    ['Finance', "That $25,000 felt impossible in December. I'm telling you it got done. Five thousand a month. One month at a time. Move the money today."],
+    ['Fun', "We went to the Canes game. You yelled so loud Kander covered her ears. Book something small this week. Joy is fuel, not a reward."],
+    ['Philanthropy', "The first gift to Operation Underground Railroad felt small. It wasn't. Set it on autopilot and never decide it again."],
+    ['Business', "Fifty calls. I know. Some days it feels heavy. Every one of our six SMDs came from a call you almost didn't make. Make it."],
+    ['Mindset', "You still carry doubt. So do I. I just don't let it vote. Let it ride in the back seat today. You're driving."],
+    ['Mindset', "Don't make a decision when you're down. Sleep on it. I'm alive and well on the other side of every hard night you're about to have."],
+    ['Business', "David and Debbie needed you to believe in them before they believed in themselves. Who needs that from you today? Call them first."],
+    ['Finance', "May 1 is coming. I remember the drive away from that school. Window down. Laughing and crying at the same time. Keep going. It's closer than it looks."],
+    ['Business', "Ask for introductions at the end of every sit. Every one. That one habit filled our offices."],
+    ['Family', "When I'm with Kander, I'm all there. Start practicing tonight. Phone in the other room at dinner. Watch her face change."],
+    ['Family', "My nephews call me their hero. Not because of the ring. Because they watched me keep my word. Keep yours today."],
+    ['Faith', "Tithe first. It was never about the money. It's about who sits on the throne. Keep God there and the rest follows."],
+    ['Mindset', "The floor only goes up. Hit today's floor and you've already won the day. Anything above it is a gift."],
+    ['Mindset', "You are not behind. You're exactly where I was, two years out. Just walk toward me today. One step counts."],
+    ['Business', "The calendar decides, not your mood. Look at today. Do the first thing on it before you think about it."],
+    ['Family', "Our little one was walking around the kitchen this morning, laughing at nothing. That's what you're working for. Picture it. Then go to work."],
+    ['Mindset', "Commitments over emotions. Did you do what you said you'd do? That's the only scorecard I use. It's the one that got us here."],
+    ['Fitness', "Best shape of our life. It didn't come from one big workout. It came from showing up on the days you didn't want to. Today is one of those. Go."],
+    ['Fun', "We said yes to things we'd never done. A race weekend. A cruise. Kauai. It all started with one small yes. Say one this week."],
+    ['Philanthropy', "Giving made us bigger, not smaller. The more we gave, the more we grew. Give something today, even if it's just your full attention."],
+    ['Faith', "His peace walks with you all day. When it gets loud, breathe and remember who's really in charge. Then pick up the phone."],
+    ['Finance', "A wealthy family is going to come from you. It already did. I'm standing in it. Protect the savings like it's a promise to our kids."],
+    ['Business', "Nine to twelve is the bank. Nobody gets in. Not email, not building, not your mood. Calls first. I mean it."],
+    ['Mindset', "I'm proud of you. I don't say it enough. Now go make the calls before noon. Get your five names."]
+  ];
+  var startDay = Math.floor(new Date(2026,11,20) / DAY);
+  var dayIndex = ((Math.floor(mid / DAY) - startDay) % M.length + M.length) % M.length, shown = dayIndex, typing;
+  document.getElementById('msgDate').textContent = now.toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' });
+  var box = document.getElementById('msg');
+  function showMessage(i){
+    shown = i; clearInterval(typing); document.getElementById('thanks').textContent = '';
+    box.innerHTML = '<span class="dots"><span></span><span></span><span></span></span>';
+    var text = M[i][1], k = 0;
+    setTimeout(function(){
+      box.innerHTML = '<span class="area">' + M[i][0] + '</span><br><span id="typed"></span>';
+      var t = document.getElementById('typed');
+      typing = setInterval(function(){ k += 2; t.textContent = text.slice(0, k); if (k >= text.length) clearInterval(typing); }, 28);
+    }, 1100);
+  }
+  document.getElementById('another').onclick = function(){ showMessage((shown + 1) % M.length); };
+  document.getElementById('thatsRight').onclick = function(){
+    markMet();
+    var lines = ["That's right. Now go do it.", "Locked in. See you tomorrow.", "Good. Before noon.", "I knew you would."];
+    document.getElementById('thanks').textContent = lines[Math.floor(Math.random()*lines.length)];
+  };
+  document.getElementById('speak').onclick = function(){
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(M[shown][1]); u.rate = .92; u.pitch = .9;
+    var v = speechSynthesis.getVoices().filter(function(x){ return /en[-_]US/.test(x.lang) && /Aaron|Daniel|Alex|Fred|Reed|Evan|Nathan|Male/i.test(x.name); })[0];
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  };
+
+  // the morning question
+  var key = 'fm_answers', ans = document.getElementById('answer'), hist = document.getElementById('history');
+  var all = JSON.parse(localStorage.getItem(key) || '{}');
+  if (all[today]) ans.value = all[today];
+  function draw(){
+    hist.innerHTML = Object.keys(all).sort().reverse().slice(0,14).map(function(k){ return '<div><b>' + k + '</b> &nbsp; ' + all[k].replace(/</g,'&lt;') + '</div>'; }).join('');
+  }
+  draw();
+  document.getElementById('save').onclick = function(){
+    if (!ans.value.trim()) return;
+    all[today] = ans.value.trim(); localStorage.setItem(key, JSON.stringify(all));
+    document.getElementById('saved').textContent = 'Locked in for today. Now go do it first.'; draw(); markMet();
+  };
+
+  // the gap
+  var gk = 'fm_gap', g = JSON.parse(localStorage.getItem(gk) || '{}');
+  function gapCount(){
+    var n = 0;
+    document.querySelectorAll('#gap input').forEach(function(i){ i.closest('label').classList.toggle('done', i.checked); if (i.checked) n++; });
+    document.getElementById('gapcount').textContent = n + ' of 5 closed';
+  }
+  document.querySelectorAll('#gap input').forEach(function(i){
+    i.checked = !!g[i.dataset.k];
+    i.onchange = function(){ g[i.dataset.k] = i.checked; localStorage.setItem(gk, JSON.stringify(g)); gapCount(); };
+  });
+  gapCount();
+})();
+</script>
+</body>
+</html>
