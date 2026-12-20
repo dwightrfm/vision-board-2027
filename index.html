@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<meta name="viewport" content="width=1650">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>2027 Vision Board: The Six F's</title>
 <style>
   :root{
@@ -147,6 +147,22 @@
     .board{ zoom:calc(816/1650); }
     *{ animation:none !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   }
+
+  /* ---------- FIT TO ANY SCREEN ---------- */
+  html,body{ margin:0; }
+  #wrap{ position:relative; margin:0 auto; }
+  #wrap > .board{ position:absolute; top:0; left:0; margin:0; transform-origin:0 0; }
+  .zoom{ position:fixed; right:14px; bottom:14px; z-index:50; display:flex; gap:6px;
+         background:rgba(14,35,64,.88); border:2px solid #E9A833; border-radius:999px; padding:6px;
+         box-shadow:0 6px 18px rgba(0,0,0,.4); font-family:"Avenir Next",Arial,sans-serif; }
+  .zoom button{ border:0; border-radius:999px; min-width:40px; height:40px; padding:0 12px; cursor:pointer;
+                background:#F7F0E3; color:#0E2340; font-weight:800; font-size:16px; }
+  .zoom button.on{ background:#E9A833; }
+  @media (max-width:600px){ .zoom{ right:8px; bottom:8px; padding:4px; gap:4px; opacity:.85; }
+    .zoom button{ min-width:30px; height:30px; padding:0 9px; font-size:13px; } }
+  .still .zoom{ display:none; }
+  @media print{ .zoom{ display:none; } #wrap{ width:auto !important; height:auto !important; }
+                #wrap > .board{ position:static; transform:none !important; } }
 </style>
 </head>
 <body>
@@ -336,9 +352,43 @@
   </footer>
 
 </div>
+
+<div class="zoom" aria-label="Zoom">
+  <button data-z="out" title="Zoom out (minus key)">&minus;</button>
+  <button data-z="fit" title="Whole board on screen (0 key)">Fit</button>
+  <button data-z="width" title="Fill the screen width">Width</button>
+  <button data-z="in" title="Zoom in (plus key)">+</button>
+</div>
 <script>
-  // ?still freezes the motion (used for the printable picture)
-  if (location.search.includes('still')) document.body.classList.add('still');
+(function(){
+  var W=1650, H=2135, board=document.querySelector('.board');
+  var still=location.search.indexOf('still')>-1;
+  if(still){ document.body.classList.add('still'); return; }
+  var wrap=document.createElement('div'); wrap.id='wrap';
+  board.parentNode.insertBefore(wrap, board); wrap.appendChild(board);
+  var mode='fit', s=1;
+  function base(m){ var vw=document.documentElement.clientWidth, vh=window.innerHeight;
+    return m==='width' ? vw/W : Math.min(vw/W, vh/H); }
+  function apply(){
+    if(mode!=='custom') s=base(mode);
+    board.style.transform='scale('+s+')';
+    wrap.style.width=(W*s)+'px'; wrap.style.height=(H*s)+'px';
+    document.querySelectorAll('.zoom button').forEach(function(b){ b.classList.toggle('on', b.dataset.z===mode); });
+  }
+  function zoom(f){ mode='custom'; s=Math.max(.15, Math.min(3, s*f)); apply(); }
+  document.querySelector('.zoom').addEventListener('click', function(e){
+    var z=e.target.dataset && e.target.dataset.z; if(!z) return;
+    if(z==='in') zoom(1.2); else if(z==='out') zoom(1/1.2); else { mode=z; apply(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(e.key==='+'||e.key==='=') zoom(1.2);
+    else if(e.key==='-'||e.key==='_') zoom(1/1.2);
+    else if(e.key==='0'){ mode='fit'; apply(); }
+  });
+  window.addEventListener('resize', function(){ if(mode!=='custom') apply(); });
+  apply();
+})();
 </script>
 </body>
 </html>
