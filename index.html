@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 Vision Board: The Six F's</title>
+<style>
+  :root{
+    --navy:#0E2340; --navy2:#173258; --gold:#E9A833; --red:#E8332A; --cream:#F7F0E3;
+  }
+  @page{ size: 8.5in 11in; margin:0; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ background:#08162a; }
+  body{ font-family:"Avenir Next","Avenir","Helvetica Neue",Arial,sans-serif; color:var(--navy); }
+
+  .board{
+    width:1650px; height:2135px; margin:0 auto; position:relative; overflow:hidden;
+    background:
+      radial-gradient(1200px 650px at 50% -8%, rgba(233,168,51,.30), transparent 60%),
+      radial-gradient(900px 600px at 110% 105%, rgba(232,51,42,.20), transparent 60%),
+      linear-gradient(180deg, var(--navy) 0%, #0b1c34 100%);
+    padding:38px 46px 30px;
+    display:flex; flex-direction:column; gap:22px;
+  }
+  /* halftone dots across the whole board, comic feel */
+  .board::before{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.10;
+    background-image:radial-gradient(#F7F0E3 1.3px, transparent 1.6px);
+    background-size:14px 14px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 22%,transparent 80%,#000 100%);
+            mask-image:linear-gradient(180deg,#000 0%,transparent 22%,transparent 80%,#000 100%);
+  }
+
+  /* ---------- HEADER ---------- */
+  header{ display:flex; align-items:center; justify-content:space-between; gap:30px; position:relative; z-index:2; }
+  .kicker{ color:var(--gold); letter-spacing:.32em; font-weight:700; font-size:20px; text-transform:uppercase; }
+  h1{ font-family:"Futura","Avenir Next Condensed",sans-serif; color:var(--cream); font-size:78px; line-height:.95;
+      font-weight:800; margin-top:8px; text-shadow:4px 4px 0 rgba(0,0,0,.35); }
+  h1 .g{ color:var(--gold); display:inline-block; animation:glow 3.2s ease-in-out infinite; }
+  .theme{ font-family:"Marker Felt","Chalkboard SE",sans-serif; color:var(--cream); font-size:27px; margin-top:14px; }
+  .theme b{ color:var(--gold); font-weight:normal; }
+  .stage{
+    flex:0 0 560px; display:flex; gap:20px; align-items:center; color:var(--cream);
+    background:linear-gradient(180deg, rgba(233,168,51,.20), rgba(233,168,51,.06));
+    border:2px solid rgba(233,168,51,.7); border-radius:24px; padding:16px 22px 16px 16px;
+  }
+  .stage .ring{ flex:0 0 150px; height:150px; border-radius:50%; overflow:hidden; border:5px solid var(--gold);
+    box-shadow:0 0 0 4px rgba(233,168,51,.25), 0 0 40px rgba(233,168,51,.45); animation:pulse 3.2s ease-in-out infinite; }
+  .stage .ring img{ width:100%; height:100%; object-fit:cover; object-position:50% 22%; }
+  .stage .lbl{ color:var(--gold); font-weight:800; letter-spacing:.2em; font-size:15px; text-transform:uppercase; }
+  .stage .big{ font-family:"Futura","Avenir Next",sans-serif; font-size:29px; font-weight:800; line-height:1.1; margin-top:4px; }
+  .stage .sub{ font-family:"Bradley Hand","Noteworthy",cursive; font-size:21px; margin-top:8px; color:#ffe2a6; }
+
+  /* ---------- GRID ---------- */
+  .grid{ display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:1fr 1fr; gap:22px 20px;
+         flex:1; min-height:0; position:relative; z-index:2; }
+  .tile{ background:var(--cream); border-radius:20px; overflow:hidden; display:flex; flex-direction:column;
+         box-shadow:0 12px 30px rgba(0,0,0,.4); border:4px solid #0a1a30; }
+
+  .pic{ position:relative; height:450px; overflow:hidden; border-bottom:4px solid #0a1a30; background:#ddd; }
+  .pic img{ width:100%; height:100%; object-fit:cover; display:block; transform-origin:50% 40%;
+            animation:kenburns 22s ease-in-out infinite alternate; }
+  .tile:nth-child(2n) .pic img{ animation-delay:-7s; }
+  .tile:nth-child(3n) .pic img{ animation-delay:-13s; }
+
+  /* comic speech bubble on the picture */
+  .bubble{
+    position:absolute; left:16px; bottom:18px; max-width:84%;
+    background:#fff; color:#111; border:3.5px solid #111; border-radius:26px;
+    padding:10px 18px 12px; font-family:"Marker Felt","Chalkboard SE",sans-serif; font-size:29px; line-height:1.08;
+    box-shadow:5px 5px 0 #111; transform:rotate(-2.5deg);
+    animation:bob 3.6s ease-in-out infinite;
+  }
+  .bubble::after{ content:""; position:absolute; right:34px; top:-22px; width:26px; height:26px; background:#fff;
+    border-left:3.5px solid #111; border-top:3.5px solid #111; transform:skewX(28deg) rotate(18deg); }
+  .bubble.gold{ background:#FFD06A; } .bubble.gold::after{ background:#FFD06A; }
+  .bubble.red{ background:var(--red); color:#fff; } .bubble.red::after{ background:var(--red); }
+  .tile:nth-child(2) .bubble{ animation-delay:-1.2s; } .tile:nth-child(3) .bubble{ animation-delay:-2.1s; }
+  .tile:nth-child(4) .bubble{ animation-delay:-.6s; }  .tile:nth-child(5) .bubble{ animation-delay:-2.8s; }
+  .tile:nth-child(6) .bubble{ animation-delay:-1.7s; }
+
+  .burst{ position:absolute; right:14px; top:14px; width:74px; height:74px; display:grid; place-items:center;
+          font-family:"Futura",sans-serif; font-weight:800; font-size:34px; color:var(--navy);
+          animation:spin 14s linear infinite; }
+  .burst svg{ position:absolute; inset:0; }
+  .burst span{ position:relative; animation:spin 14s linear infinite reverse; }
+
+  .top{ display:flex; align-items:baseline; gap:12px; padding:12px 18px 10px; color:var(--cream); }
+  .tile.navy .top{ background:linear-gradient(135deg, var(--navy2), var(--navy)); }
+  .tile.gold .top{ background:linear-gradient(135deg, #f3bd55, #d6921f); color:var(--navy); }
+  .tile.red  .top{ background:linear-gradient(135deg, #f0574d, #c9241c); }
+  .area{ font-family:"Futura","Avenir Next",sans-serif; font-weight:800; font-size:36px; letter-spacing:.04em; text-transform:uppercase; line-height:1; }
+  .head{ font-size:17px; font-weight:600; opacity:.95; }
+
+  .body{ padding:12px 20px 14px; display:flex; flex-direction:column; flex:1; }
+  .outcome{ font-size:17.5px; line-height:1.3; font-weight:600; color:var(--navy); border-left:5px solid var(--gold); padding-left:11px; }
+  .tile.red .outcome{ border-left-color:var(--red); }
+  .tile.navy .outcome{ border-left-color:var(--navy); }
+  ul{ list-style:none; margin-top:9px; display:flex; flex-direction:column; gap:5px; }
+  li{ font-size:16px; line-height:1.25; color:#1d2f4b; padding-left:22px; position:relative; }
+  li::before{ content:""; position:absolute; left:2px; top:5px; width:11px; height:11px; border-radius:2px; transform:rotate(45deg); background:var(--gold); }
+  .tile.red li::before{ background:var(--red); }
+  .tile.navy li::before{ background:var(--navy); }
+  li b{ color:var(--navy); }
+
+  /* affirmations, hand-lettered */
+  .aff{ margin-top:auto; padding-top:10px; gap:6px; border-top:2px dashed rgba(14,35,64,.25); display:flex; flex-direction:column; gap:4px; }
+  .aff p{ font-family:"Bradley Hand","Noteworthy",cursive; font-weight:bold; font-size:25px; line-height:1.16; color:var(--navy); }
+  .aff p::before{ content:"\2605"; color:var(--gold); font-family:Arial,sans-serif; font-size:17px; margin-right:7px; vertical-align:2px; }
+  .tile.red .aff p::before{ color:var(--red); }
+  .aff p em{ font-style:normal; background:linear-gradient(transparent 62%, rgba(233,168,51,.55) 62%); }
+  .tile.red .aff p em{ background:linear-gradient(transparent 62%, rgba(232,51,42,.32) 62%); }
+
+  /* ---------- TICKER + FOOTER ---------- */
+  .ticker{ position:relative; z-index:2; height:54px; overflow:hidden; border-radius:999px;
+           background:var(--gold); border:3px solid #0a1a30; box-shadow:0 6px 0 rgba(0,0,0,.3); }
+  .track{ display:flex; gap:44px; white-space:nowrap; position:absolute; top:0; left:0; height:100%; align-items:center;
+          font-family:"Marker Felt","Chalkboard SE",sans-serif; font-size:27px; color:var(--navy);
+          animation:scroll 70s linear infinite; padding-left:30px; }
+  .track span::after{ content:"\2605"; margin-left:44px; color:var(--red); font-family:Arial,sans-serif; font-size:20px; }
+
+  footer{ position:relative; z-index:2; display:flex; flex-direction:column; gap:12px; }
+  .bigpic{ display:flex; align-items:center; gap:14px; }
+  .bigpic .lbl{ flex:0 0 auto; color:var(--gold); font-weight:800; letter-spacing:.18em; font-size:16px; text-transform:uppercase; line-height:1.2; }
+  .chips{ display:flex; gap:10px; flex:1; }
+  .chip{ flex:1; text-align:center; background:rgba(247,240,227,.08); border:1.5px solid rgba(247,240,227,.35);
+         color:var(--cream); border-radius:999px; padding:10px 6px; font-weight:700; font-size:17px; white-space:nowrap; }
+  .chip.hot{ background:var(--gold); color:var(--navy); border-color:var(--gold); }
+  .creed{ display:flex; justify-content:space-between; color:rgba(247,240,227,.72); font-size:15px; letter-spacing:.08em; }
+  .creed b{ color:var(--gold); letter-spacing:.2em; text-transform:uppercase; }
+
+  /* ---------- MOTION ---------- */
+  @keyframes kenburns{ from{ transform:scale(1.02) translate(0,0); } to{ transform:scale(1.12) translate(-1.5%,-1.5%); } }
+  @keyframes bob{ 0%,100%{ transform:rotate(-2.5deg) translateY(0); } 50%{ transform:rotate(-1deg) translateY(-7px); } }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+  @keyframes pulse{ 0%,100%{ box-shadow:0 0 0 4px rgba(233,168,51,.25), 0 0 30px rgba(233,168,51,.35); }
+                    50%{ box-shadow:0 0 0 8px rgba(233,168,51,.35), 0 0 60px rgba(233,168,51,.7); } }
+  @keyframes glow{ 0%,100%{ text-shadow:4px 4px 0 rgba(0,0,0,.35); } 50%{ text-shadow:4px 4px 0 rgba(0,0,0,.35), 0 0 28px rgba(255,210,122,.8); } }
+  @keyframes scroll{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  @media (prefers-reduced-motion: reduce){ *{ animation:none !important; } }
+  .still *{ animation:none !important; }
+
+  @media print{
+    html,body{ background:none; }
+    .board{ zoom:calc(816/1650); }
+    *{ animation:none !important; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  }
+</style>
+</head>
+<body>
+<div class="board">
+
+  <header>
+    <div>
+      <div class="kicker">My 2027 Vision · The Six F's</div>
+      <h1>STRETCH<br><span class="g">THROUGH</span> GIVING</h1>
+      <div class="theme">2026 taught me to aim. <b>2027, I stretch.</b> More calls. More presence. More giving.</div>
+    </div>
+    <div class="stage">
+      <div class="ring"><img src="img/stage.jpg" alt="Dwight on stage holding a number one trophy, Kander cheering"></div>
+      <div>
+        <div class="lbl">The finish line · Wealth Bowl 2028</div>
+        <div class="big">Kander and I cross the stage. $250K ring. EMDs.</div>
+        <div class="sub">Everything on this board builds to that walk.</div>
+      </div>
+    </div>
+  </header>
+
+  <section class="grid">
+
+    <!-- 1 FAITH -->
+    <div class="tile gold">
+      <div class="pic">
+        <img src="img/faith.jpg" style="object-position:50% 30%" alt="Dwight walking at sunrise with his Bible, a church steeple behind him">
+        <div class="bubble gold">God goes first.<br>Then I go get it!</div>
+      </div>
+      <div class="top"><div class="area">Faith</div><div class="head">God first. Every morning. Every dollar.</div></div>
+      <div class="body">
+        <div class="outcome">I tithe regularly, and I anchor myself in God first thing every morning, in a way that gets me moving.</div>
+        <ul>
+          <li><b>10% tithe</b> on every dollar. No matter what.</li>
+          <li><b>Scripture first</b> as I walk out the door.</li>
+          <li>The Word <b>while I move</b>, or with a pen in hand.</li>
+        </ul>
+        <div class="aff">
+          <p>I give my first 10% <em>with a grateful, happy heart.</em></p>
+          <p>His peace walks with me <em>all day long.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 FAMILY -->
+    <div class="tile red">
+      <div class="pic">
+        <img src="img/family.jpg" style="object-position:50% 40%" alt="Dwight teaching his son to throw a baseball while Kander cheers from the porch">
+        <div class="bubble">When I'm with Kander,<br>I'm ALL there.</div>
+      </div>
+      <div class="top"><div class="area">Family</div><div class="head">Closer than ever.</div></div>
+      <div class="body">
+        <div class="outcome">I am a very present husband, even while I work really hard, and Kander feels loved.</div>
+        <ul>
+          <li><b>Wed lunch and Fri date night</b> belong to Kander.</li>
+          <li><b>Parents in 2027.</b> A 3-bedroom home in Cary or Apex.</li>
+          <li><b>A car Kander loves.</b> Mom, sister, nephews close.</li>
+        </ul>
+        <div class="aff">
+          <p>We become parents, and <em>our home is ready for them.</em></p>
+          <p>My nephews <em>call me their hero.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 FITNESS -->
+    <div class="tile navy">
+      <div class="pic">
+        <img src="img/fitness.jpg" style="object-position:50% 50%" alt="Dwight and Kander lifting weights together in a sunny gym">
+        <div class="bubble red">Energy to burn,<br>morning to night!</div>
+      </div>
+      <div class="top"><div class="area">Fitness</div><div class="head">The best shape of my life.</div></div>
+      <div class="body">
+        <div class="outcome">Strong and mobile, and most of all, tons of energy. Energy, then strength, then mobility.</div>
+        <ul>
+          <li><b>Strength training 4x a week</b>, at least.</li>
+          <li><b>Stretching 3x a week</b>, at least.</li>
+          <li><b>Pickleball 2x a month</b>, just for fun.</li>
+        </ul>
+        <div class="aff">
+          <p>I am strong, mobile, and <em>in the best shape of my life.</em></p>
+          <p>I train for the dad <em>I am about to be.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 FINANCE -->
+    <div class="tile navy">
+      <div class="pic">
+        <img src="img/finance.jpg" style="object-position:50% 35%" alt="Dwight driving away from school, arm out the window, laughing">
+        <div class="burst"><svg viewBox="0 0 100 100"><polygon fill="#E9A833" stroke="#0E2340" stroke-width="4" points="50,2 60,30 90,18 72,44 98,58 68,64 76,94 50,74 24,94 32,64 2,58 28,44 10,18 40,30"/></svg><span>$</span></div>
+        <div class="bubble gold">May 1.<br>I walk out FREE!</div>
+      </div>
+      <div class="top"><div class="area">Finance</div><div class="head">Free from CCS. Wealth starts here.</div></div>
+      <div class="body">
+        <div class="outcome">$25,000 saved by May 1. $100,000 by December 31. GX12. The $250K ring.</div>
+        <ul>
+          <li><b>Jan 31:</b> GX3. We walk into the New York retreat.</li>
+          <li><b>Feb 24, my birthday:</b> SMD. David and Debbie are MDs.</li>
+          <li><b>2027:</b> $100K ring. Hawaii. 100 licenses. Our Cary office.</li>
+        </ul>
+        <div class="aff">
+          <p>A wealthy family <em>is going to come from me.</em></p>
+          <p>Money flows to me <em>because I serve big.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 FUN -->
+    <div class="tile gold">
+      <div class="pic">
+        <img src="img/fun.jpg" style="object-position:50% 45%" alt="Dwight and Kander running into the ocean on a Kauai beach at sunset">
+        <div class="bubble red">First time for<br>EVERYTHING!</div>
+      </div>
+      <div class="top"><div class="area">Fun</div><div class="head">The year of things I have never done.</div></div>
+      <div class="body">
+        <div class="outcome">We make time for fun. Things I have never done before, and a cruise again.</div>
+        <ul>
+          <li><b>Now:</b> a Canes game, batting cages often.</li>
+          <li><b>After May 1:</b> Daytona or F1. A cruise.</li>
+          <li><b>Then Hawaii</b>, earned together.</li>
+        </ul>
+        <div class="aff">
+          <p>I feel the roar of the race <em>and the sea breeze on our cruise.</em></p>
+          <p>We go anywhere, <em>no permission needed.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 PHILANTHROPY -->
+    <div class="tile red">
+      <div class="pic">
+        <img src="img/philanthropy.jpg" style="object-position:50% 45%" alt="Dwight and Kander holding a thank-you photo of a family they helped">
+        <div class="bubble gold">Every month,<br>a child gets closer to home.</div>
+      </div>
+      <div class="top"><div class="area">Philanthropy</div><div class="head">A way of life.</div></div>
+      <div class="body">
+        <div class="outcome">I give to Operation Underground Railroad every month, on autopilot.</div>
+        <ul>
+          <li><b>A cause I believe in.</b> Bringing children home.</li>
+          <li><b>Set once, runs forever.</b> Never a monthly decision.</li>
+          <li><b>More to my team</b> than I take from it.</li>
+        </ul>
+        <div class="aff">
+          <p>Giving is my way of life, <em>not an occasional act.</em></p>
+          <p>The more I give, <em>the more I grow.</em></p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="ticker"><div class="track">
+    <span>I was born for this.</span>
+    <span>God placed me in this business for a reason.</span>
+    <span>Every day I set my thermostat higher.</span>
+    <span>I choose the hard thing on purpose.</span>
+    <span>My emotions are information, not instructions.</span>
+    <span>50 calls. 5 names. Every day.</span>
+    <span>My floor only goes up.</span>
+    <span>I was born for this.</span>
+    <span>God placed me in this business for a reason.</span>
+    <span>Every day I set my thermostat higher.</span>
+    <span>I choose the hard thing on purpose.</span>
+    <span>My emotions are information, not instructions.</span>
+    <span>50 calls. 5 names. Every day.</span>
+    <span>My floor only goes up.</span>
+  </div></div>
+
+  <footer>
+    <div class="bigpic">
+      <div class="lbl">By Dec 31,<br>2027</div>
+      <div class="chips">
+        <div class="chip hot">GX12</div>
+        <div class="chip hot">$250,000 year</div>
+        <div class="chip">Hawaii qualified</div>
+        <div class="chip">$100,000 saved</div>
+        <div class="chip">We are parents</div>
+        <div class="chip">Done at CCS</div>
+      </div>
+    </div>
+    <div class="creed">
+      <span>Commitments over emotions. Always.</span>
+      <span><b>We compete to be #1 · No exceptions</b></span>
+      <span>I read this every morning and every night.</span>
+    </div>
+  </footer>
+
+</div>
+<script>
+  // ?still freezes the motion (used for the printable picture)
+  if (location.search.includes('still')) document.body.classList.add('still');
+</script>
+</body>
+</html>
