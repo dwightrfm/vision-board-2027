@@ -169,10 +169,12 @@
   .fm-link.plan-link{ background:#E9A833; color:#0E2340; animation-delay:-1.7s; }
   .fm-link.plan-link img{ border-color:#0E2340; object-position:50% 50%; }
   .fm-link.plan-link:hover{ background:#f3bd55; }
+  .fm-link.daily-link{ background:#F7F0E3; color:#0E2340; animation-delay:-.8s; }
+  .fm-link.daily-link:hover{ background:#fff; }
   @keyframes fmbob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-4px); } }
   .still .launch{ display:none; }
   @media print{ .launch{ display:none; } }
-  @media (max-width:900px){ .launch{ flex-direction:row; bottom:76px; } }
+  @media (max-width:900px){ .launch{ display:grid; grid-template-columns:auto auto; justify-items:start; bottom:76px; } .daily-link{ grid-column:1 / -1; } }
   @media (max-width:600px){ .launch{ left:8px; bottom:56px; gap:8px; } .fm-link{ font-size:15px; padding:4px 12px 4px 4px; } .fm-link img{ width:32px; height:32px; } }
   .still .zoom{ display:none; }
   @media print{ .zoom{ display:none; } #wrap{ width:auto !important; height:auto !important; }
@@ -442,6 +444,7 @@
 </section>
 
 <div class="launch">
+  <a class="fm-link daily-link" href="plan.html#goals" title="Read my goals and affirmations out loud"><img src="img/stage.jpg" alt="">Daily Read</a>
   <a class="fm-link plan-link" href="plan.html" title="Read my 2027 plan, the comic book"><img src="plan/cover_thumb.jpg" alt="">My Plan</a>
   <a class="fm-link" href="future.html" title="Let Future Me talk to you"><img src="future/future_dwight_30s_poster.jpg" alt="">Talk to Future Me</a>
 </div>
