@@ -160,15 +160,20 @@
   .zoom button.on{ background:#E9A833; }
   @media (max-width:600px){ .zoom{ right:8px; bottom:8px; padding:4px; gap:4px; opacity:.85; }
     .zoom button{ min-width:30px; height:30px; padding:0 9px; font-size:13px; } }
-  .fm-link{ position:fixed; left:14px; bottom:14px; z-index:50; display:flex; align-items:center; gap:10px; text-decoration:none;
+  .launch{ position:fixed; left:14px; bottom:14px; z-index:50; display:flex; flex-direction:column; align-items:flex-start; gap:12px; }
+  .fm-link{ display:flex; align-items:center; gap:10px; text-decoration:none;
              background:#E8332A; color:#fff; border:3px solid #111; border-radius:999px; padding:6px 16px 6px 6px; box-shadow:4px 4px 0 #111;
              font-family:"Marker Felt","Chalkboard SE",sans-serif; font-size:20px; animation:fmbob 3.4s ease-in-out infinite; }
   .fm-link img{ width:44px; height:44px; border-radius:50%; object-fit:cover; object-position:50% 18%; border:2px solid #E9A833; }
   .fm-link:hover{ background:#c9241c; }
+  .fm-link.plan-link{ background:#E9A833; color:#0E2340; animation-delay:-1.7s; }
+  .fm-link.plan-link img{ border-color:#0E2340; object-position:50% 50%; }
+  .fm-link.plan-link:hover{ background:#f3bd55; }
   @keyframes fmbob{ 0%,100%{ transform:translateY(0); } 50%{ transform:translateY(-4px); } }
-  .still .fm-link{ display:none; }
-  @media print{ .fm-link{ display:none; } }
-  @media (max-width:600px){ .fm-link{ left:8px; bottom:8px; font-size:15px; padding:4px 12px 4px 4px; } .fm-link img{ width:32px; height:32px; } }
+  .still .launch{ display:none; }
+  @media print{ .launch{ display:none; } }
+  @media (max-width:900px){ .launch{ flex-direction:row; bottom:76px; } }
+  @media (max-width:600px){ .launch{ left:8px; bottom:56px; gap:8px; } .fm-link{ font-size:15px; padding:4px 12px 4px 4px; } .fm-link img{ width:32px; height:32px; } }
   .still .zoom{ display:none; }
   @media print{ .zoom{ display:none; } #wrap{ width:auto !important; height:auto !important; }
                 #wrap > .board{ position:static; transform:none !important; } }
@@ -189,6 +194,21 @@
   @media (max-width:760px){ .reel{ grid-template-columns:1fr; max-width:400px; margin-left:auto; margin-right:auto; } }
   .still .movies{ display:none; }
   @media print{ .movies{ display:none; } }
+  /* ---------- MY PLAN, THE COMIC BOOK ---------- */
+  .movies.plan{ padding-top:0; padding-bottom:150px; }
+  .issue{ display:grid; grid-template-columns:300px 1fr; gap:44px; align-items:center; max-width:920px; margin:34px auto 0; }
+  .issue .cover img{ display:block; width:100%; height:auto; border:4px solid #0a1a30; border-radius:8px; transform:rotate(-2deg);
+                     box-shadow:0 0 0 4px #E9A833, 0 18px 44px rgba(0,0,0,.55); transition:transform .15s; }
+  .issue .cover:hover img{ transform:rotate(0deg) scale(1.02); }
+  .issue .open{ display:block; text-align:center; text-decoration:none; background:#E8332A; color:#fff; border:3px solid #111; border-radius:999px;
+                box-shadow:4px 4px 0 #111; padding:14px 26px; font-family:"Marker Felt","Chalkboard SE",sans-serif; font-size:28px; }
+  .issue .open:hover{ background:#c9241c; }
+  .issue .jump{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:22px; }
+  .issue .jump a{ text-align:center; text-decoration:none; background:#F7F0E3; color:#0E2340; border:3px solid #0a1a30; border-radius:14px; padding:14px 8px;
+                  font-family:"Futura","Avenir Next",sans-serif; font-weight:800; font-size:18px; }
+  .issue .jump a:hover{ background:#E9A833; }
+  @media (max-width:760px){ .issue{ grid-template-columns:1fr; gap:30px; max-width:400px; } .issue .cover{ max-width:270px; margin:0 auto; }
+                            .issue .jump a{ font-size:16px; } }
 </style>
 </head>
 <body>
@@ -399,7 +419,32 @@
   </div>
 </section>
 
-<a class="fm-link" href="future.html" title="Let Future Me talk to you"><img src="future/future_dwight_30s_poster.jpg" alt="">Talk to Future Me</a>
+<section class="movies plan" id="plan">
+  <div class="kick">Read it every morning and every night</div>
+  <h2>My 2027 <span>Plan</span></h2>
+  <div class="sub">The whole business plan, as a comic book.</div>
+  <div class="issue">
+    <a class="cover" href="plan.html" aria-label="Open my 2027 plan"><img src="plan/d-01.webp" width="1300" height="1950" loading="lazy" alt="Comic cover: The Six F's, Business Plan 2027"></a>
+    <div>
+      <a class="open" href="plan.html">Read my plan</a>
+      <div class="jump">
+        <a href="plan.html#faith">Faith</a>
+        <a href="plan.html#family">Family</a>
+        <a href="plan.html#fitness">Fitness</a>
+        <a href="plan.html#finance">Finance</a>
+        <a href="plan.html#fun">Fun</a>
+        <a href="plan.html#philanthropy">Philanthropy</a>
+        <a href="plan.html#timeline">Timeline</a>
+        <a href="plan.html#goals">Goals List</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="launch">
+  <a class="fm-link plan-link" href="plan.html" title="Read my 2027 plan, the comic book"><img src="plan/cover_thumb.jpg" alt="">My Plan</a>
+  <a class="fm-link" href="future.html" title="Let Future Me talk to you"><img src="future/future_dwight_30s_poster.jpg" alt="">Talk to Future Me</a>
+</div>
 <div class="zoom" aria-label="Zoom">
   <button data-z="out" title="Zoom out (minus key)">&minus;</button>
   <button data-z="fit" title="Whole board on screen (0 key)">Fit</button>

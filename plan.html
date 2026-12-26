@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My 2027 Plan: The Comic Book</title>
+<style>
+  :root{ --navy:#0E2340; --gold:#E9A833; --gold2:#FFD27A; --red:#E8332A; --cream:#F7F0E3; }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html,body{ height:100%; background:#08162a; }
+  body{ display:flex; flex-direction:column; height:100vh; height:100dvh; overflow:hidden; color:var(--cream);
+        font-family:"Avenir Next",-apple-system,Helvetica,Arial,sans-serif; }
+
+  .bar{ flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:12px; height:56px; padding:0 18px;
+        background:var(--navy); border-bottom:2px solid var(--gold); }
+  .bar > a{ color:var(--cream); text-decoration:none; font-weight:700; font-size:15px; white-space:nowrap; padding:10px 0; }
+  .bar > a:hover{ color:var(--gold2); }
+  .ttl{ font-family:"Futura","Avenir Next",sans-serif; font-weight:800; color:var(--gold); letter-spacing:.1em; text-transform:uppercase; font-size:15px; }
+  .turn{ display:flex; align-items:center; gap:8px; }
+  .turn span{ min-width:62px; text-align:center; font-weight:800; font-size:15px; font-variant-numeric:tabular-nums; }
+  .turn button{ width:40px; height:40px; border:0; border-radius:50%; background:var(--gold); color:var(--navy); font-size:22px; font-weight:800; line-height:1; cursor:pointer; }
+  .turn button:disabled, .side:disabled{ opacity:.3; cursor:default; }
+
+  .chips{ flex:0 0 auto; position:relative; display:flex; gap:8px; overflow-x:auto; padding:9px 18px; scrollbar-width:none; background:#0b1c34; }
+  .chips::-webkit-scrollbar{ display:none; }
+  .chips a{ flex:0 0 auto; color:var(--cream); text-decoration:none; font-weight:700; font-size:14px; padding:6px 14px; border-radius:999px;
+            border:1.5px solid rgba(247,240,227,.35); white-space:nowrap; }
+  .chips a.f{ border-color:var(--gold); color:var(--gold2); }
+  .chips a.on{ background:var(--gold); border-color:var(--gold); color:var(--navy); }
+  .chips a:first-child{ margin-left:auto; } .chips a:last-child{ margin-right:auto; }
+
+  .strip{ flex:1 1 auto; min-height:0; display:flex; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .strip::-webkit-scrollbar{ display:none; }
+  .slide{ flex:0 0 100%; height:100%; scroll-snap-align:center; scroll-snap-stop:always; overflow-y:auto; display:flex; padding:16px; }
+  .slide picture{ margin:auto; display:flex; height:100%; align-items:center; }
+  .slide img{ display:block; width:auto; height:auto; max-width:100%; max-height:100%; background:#fff; box-shadow:0 14px 44px rgba(0,0,0,.6); }
+
+  .side{ position:fixed; top:calc(50% + 50px); transform:translateY(-50%); z-index:5; width:60px; height:60px; border-radius:50%; cursor:pointer;
+         background:var(--red); color:#fff; border:3px solid #111; box-shadow:4px 4px 0 #111; font-size:30px; font-weight:800; line-height:1; }
+  .side.l{ left:22px; } .side.r{ right:22px; }
+  a:focus-visible, button:focus-visible{ outline:3px solid var(--gold2); outline-offset:2px; }
+
+  /* phone, and phone turned sideways: fill the width, scroll down if the page is taller */
+  @media (max-width:600px), (max-height:520px){
+    .side{ display:none; }
+    .bar{ height:50px; padding:0 12px; }
+    .chips{ padding:7px 12px; }
+    .slide{ padding:0; }
+    .slide picture{ height:auto; width:100%; max-width:720px; }
+    .slide img{ width:100%; max-height:none; box-shadow:none; }
+  }
+  @media (max-width:600px){ .ttl{ display:none; } }
+  @media (max-width:760px){ .side{ display:none; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <a href="index.html">&larr; My Vision Board</a>
+  <div class="ttl">My 2027 Plan</div>
+  <div class="turn">
+    <button type="button" data-go="-1" aria-label="Page back">&lsaquo;</button>
+    <span id="count" aria-live="polite">1 / 18</span>
+    <button type="button" data-go="1" aria-label="Next page">&rsaquo;</button>
+  </div>
+</div>
+<nav class="chips" aria-label="Jump to a part of the plan"><a href="#cover" data-n="1">Cover</a><a href="#big-picture" data-n="2">Big Picture</a><a href="#timeline" data-n="3">Timeline</a><a href="#theme" data-n="4">Theme</a><a href="#whys" data-n="5">10 Whys</a><a href="#faith" data-n="7" class=f>Faith</a><a href="#family" data-n="8" class=f>Family</a><a href="#fitness" data-n="9" class=f>Fitness</a><a href="#finance" data-n="10" class=f>Finance</a><a href="#team" data-n="11">Team</a><a href="#scoreboard" data-n="12">Scoreboard</a><a href="#fun" data-n="13" class=f>Fun</a><a href="#philanthropy" data-n="14" class=f>Philanthropy</a><a href="#growth" data-n="15">Growth</a><a href="#affirmations" data-n="16">Affirmations</a><a href="#goals" data-n="18">Goals List</a></nav>
+
+<main class="strip" id="strip" tabindex="0" aria-label="Comic pages, swipe or use the arrow keys">
+  <div class="slide" data-n="1"><picture><source media="(max-width:600px)" srcset="plan/m-01.webp" width="1170" height="1755"><img src="plan/d-01.webp" width="1300" height="1950" alt="Page 1: The Six F's cover"></picture></div>
+  <div class="slide" data-n="2"><picture><source media="(max-width:600px)" srcset="plan/m-02.webp" width="1170" height="1755"><img src="plan/d-02.webp" width="1300" height="1950" alt="Page 2: The Big Picture"></picture></div>
+  <div class="slide" data-n="3"><picture><source media="(max-width:600px)" srcset="plan/m-03.webp" width="1170" height="1755"><img src="plan/d-03.webp" width="1300" height="1950" alt="Page 3: The Timeline" loading="lazy"></picture></div>
+  <div class="slide" data-n="4"><picture><source media="(max-width:600px)" srcset="plan/m-04.webp" width="1170" height="1755"><img src="plan/d-04.webp" width="1300" height="1950" alt="Page 4: Stretch Through Giving" loading="lazy"></picture></div>
+  <div class="slide" data-n="5"><picture><source media="(max-width:600px)" srcset="plan/m-05.webp" width="1170" height="1755"><img src="plan/d-05.webp" width="1300" height="1950" alt="Page 5: My 10 Whys, 1 to 5" loading="lazy"></picture></div>
+  <div class="slide" data-n="6"><picture><source media="(max-width:600px)" srcset="plan/m-06.webp" width="1170" height="1755"><img src="plan/d-06.webp" width="1300" height="1950" alt="Page 6: My 10 Whys, 6 to 10" loading="lazy"></picture></div>
+  <div class="slide" data-n="7"><picture><source media="(max-width:600px)" srcset="plan/m-07.webp" width="1170" height="1755"><img src="plan/d-07.webp" width="1300" height="1950" alt="Page 7: Faith" loading="lazy"></picture></div>
+  <div class="slide" data-n="8"><picture><source media="(max-width:600px)" srcset="plan/m-08.webp" width="1170" height="1755"><img src="plan/d-08.webp" width="1300" height="1950" alt="Page 8: Family" loading="lazy"></picture></div>
+  <div class="slide" data-n="9"><picture><source media="(max-width:600px)" srcset="plan/m-09.webp" width="1170" height="1755"><img src="plan/d-09.webp" width="1300" height="1950" alt="Page 9: Fitness" loading="lazy"></picture></div>
+  <div class="slide" data-n="10"><picture><source media="(max-width:600px)" srcset="plan/m-10.webp" width="1170" height="1755"><img src="plan/d-10.webp" width="1300" height="1950" alt="Page 10: Finance: the savings ladder" loading="lazy"></picture></div>
+  <div class="slide" data-n="11"><picture><source media="(max-width:600px)" srcset="plan/m-11.webp" width="1170" height="1755"><img src="plan/d-11.webp" width="1300" height="1950" alt="Page 11: The Team Build" loading="lazy"></picture></div>
+  <div class="slide" data-n="12"><picture><source media="(max-width:600px)" srcset="plan/m-12.webp" width="1170" height="1755"><img src="plan/d-12.webp" width="1300" height="1950" alt="Page 12: The Scoreboard" loading="lazy"></picture></div>
+  <div class="slide" data-n="13"><picture><source media="(max-width:600px)" srcset="plan/m-13.webp" width="1170" height="1755"><img src="plan/d-13.webp" width="1300" height="1950" alt="Page 13: Fun" loading="lazy"></picture></div>
+  <div class="slide" data-n="14"><picture><source media="(max-width:600px)" srcset="plan/m-14.webp" width="1170" height="1755"><img src="plan/d-14.webp" width="1300" height="1950" alt="Page 14: Philanthropy" loading="lazy"></picture></div>
+  <div class="slide" data-n="15"><picture><source media="(max-width:600px)" srcset="plan/m-15.webp" width="1170" height="1755"><img src="plan/d-15.webp" width="1300" height="1950" alt="Page 15: Stretch My Capacity" loading="lazy"></picture></div>
+  <div class="slide" data-n="16"><picture><source media="(max-width:600px)" srcset="plan/m-16.webp" width="1170" height="1755"><img src="plan/d-16.webp" width="1300" height="1950" alt="Page 16: My Affirmations" loading="lazy"></picture></div>
+  <div class="slide" data-n="17"><picture><source media="(max-width:600px)" srcset="plan/m-17.webp" width="1170" height="1755"><img src="plan/d-17.webp" width="1300" height="1950" alt="Page 17: To Be Continued" loading="lazy"></picture></div>
+  <div class="slide" data-n="18"><picture><source media="(max-width:600px)" srcset="plan/m-18.webp" width="1170" height="4566"><img src="plan/d-18.webp" width="1500" height="1941" alt="Page 18: My Goals and Affirmations" loading="lazy"></picture></div>
+</main>
+<button type="button" class="side l" data-go="-1" aria-label="Page back">&lsaquo;</button>
+<button type="button" class="side r" data-go="1" aria-label="Next page">&rsaquo;</button>
+
+<script>
+(function(){
+  var strip=document.getElementById('strip'), slides=[].slice.call(strip.children), total=slides.length;
+  var chips=[].slice.call(document.querySelectorAll('.chips a')), row=document.querySelector('.chips'), count=document.getElementById('count');
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches, page=0;
+
+  function show(n){                       // n is the page on screen now
+    if(n===page) return; page=n;
+    count.textContent=n+' / '+total;
+    var on=null; chips.forEach(function(c){ c.classList.remove('on'); if(+c.dataset.n<=n) on=c; });
+    if(on){ on.classList.add('on'); row.scrollTo({ left:on.offsetLeft-(row.clientWidth-on.offsetWidth)/2, behavior:calm?'auto':'smooth' }); }
+    document.querySelectorAll('[data-go="-1"]').forEach(function(b){ b.disabled=n===1; });
+    document.querySelectorAll('[data-go="1"]').forEach(function(b){ b.disabled=n===total; });
+    [n-2,n,n+1].forEach(function(i){ var im=slides[i]&&slides[i].querySelector('img'); if(im) im.loading='eager'; });
+  }
+  function go(n, jump){
+    n=Math.max(1,Math.min(total,n)); slides[n-1].scrollTop=0;
+    strip.scrollTo({ left:(n-1)*strip.clientWidth, behavior:(jump||calm)?'auto':'smooth' });
+    show(n);
+  }
+  function fromHash(){ var c=chips.filter(function(c){ return c.getAttribute('href')===location.hash; })[0]; return c?+c.dataset.n:0; }
+
+  var settle; strip.addEventListener('scroll', function(){
+    clearTimeout(settle); settle=setTimeout(function(){ show(Math.round(strip.scrollLeft/strip.clientWidth)+1); }, 90);
+  });
+  document.addEventListener('click', function(e){
+    var b=e.target.closest('[data-go]'); if(b){ go(page+ +b.dataset.go); return; }
+    var c=e.target.closest('.chips a'); if(c){ e.preventDefault(); history.replaceState(null,'',c.getAttribute('href')); go(+c.dataset.n, true); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    if(e.key==='ArrowRight'||e.key==='PageDown'){ e.preventDefault(); go(page+1); }
+    else if(e.key==='ArrowLeft'||e.key==='PageUp'){ e.preventDefault(); go(page-1); }
+    else if(e.key==='Home'){ e.preventDefault(); go(1,true); }
+    else if(e.key==='End'){ e.preventDefault(); go(total,true); }
+  });
+  window.addEventListener('hashchange', function(){ var n=fromHash(); if(n) go(n,true); });
+  window.addEventListener('resize', function(){ strip.scrollTo({ left:(page-1)*strip.clientWidth, behavior:'auto' }); });
+  go(fromHash()||1, true);
+})();
+</script>
+</body>
+</html>
